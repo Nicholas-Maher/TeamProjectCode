@@ -72,9 +72,48 @@ bool Engine::detectCollisions(Player& character)
 	// Nicholas - Check if player touches enemy's head
 	for (Enemy* enemy : m_vpEnemies)// vecotor of pointers of type enemies
 	{
-		FloatRect head(enemy->getPosition(), Vector2f(50, 10)); // checks for the hitbox of the enemys head of 50m by 10
+		// Only alive enemies
+		if (enemy->getIsAlive())
+		{
+			// Locating enemy
+			Vector2f enemyPosition = enemy->getPosition();
 
-		if (character.getFeet().intersects(head))enemy->setIsAlive(false);
+			// Enemy head collision
+			FloatRect enemyHead(enemyPosition.x, enemyPosition.y, 50.f, 10.f);
+
+			// Enemy side collision
+			FloatRect enemyBody(enemyPosition.x, enemyPosition.y, 50.f, 100.f);
+
+			// Player jumps on enemy head
+			if (character.getFeet().intersects(enemyHead))
+			{
+				// Destroys enemy
+				enemy->setIsAlive(false);
+			}
+
+			// Player touch side of the enemy
+			else if (character.getPosition().intersects(enemyBody))
+			{
+				// player reduced 10 damage after cool down
+				if (character.hit(m_GameTimeTotal, 10))
+				{
+					// player has no health
+					if (character.getHealth() <= 0)
+					{
+						// Player dies
+						m_GameOverScreen.setMainText(" You died! ");
+						// reset clock
+						m_LevelTimeElapsed = 0;
+						// game over
+						state = State::GAME_OVER;
+					}
+
+				}
+			}
+
+
+		}
+
 	}
 	// End of Code for  eney to be destroyed when on hit of head.
 
