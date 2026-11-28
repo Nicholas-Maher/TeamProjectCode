@@ -103,7 +103,7 @@ bool Engine::detectCollisions(Player& character)
 						// display time
 						string finalTime = convertTimeToString(m_LevelTimeElapsed);
 						// Player dies
-						m_GameOverScreen.setMainText(" You died!\nJourney last: " + finalTime + "\n");
+						m_GameOverScreen.setMainText("\nJourney last: " + finalTime + "\n");
 						// reset clock after death
 						m_LevelTimeElapsed = 0;
 						// game over screen
