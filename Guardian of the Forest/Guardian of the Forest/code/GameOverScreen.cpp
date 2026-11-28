@@ -5,10 +5,10 @@ GameOverScreen::GameOverScreen()
 	m_Font.loadFromFile("fonts/Cinzel.ttf");
 
     // Screen heading text
-    m_Title.spawn("The Forest has been felled!", 100, Color(46, 111, 64), Vector2f(m_Resolution.x / 2.0f, 150));
+    m_Title.spawn("The Forest has been felled!", 80, Color(46, 111, 64), Vector2f(m_Resolution.x / 2.0f, 150));
 
-    // main text
-    m_Title.spawn("-----------------", 100, Color(46, 111, 64), Vector2f(m_Resolution.x / 2.0f, 350));
+    // main text update (Game over 
+    m_MainText.spawn("", 80, Color(46, 111, 64), Vector2f(m_Resolution.x / 2.0f, 350));
 
     // Retry button
     m_RetryButton.spawn(Vector2f(m_Resolution.x / 2.0f, 500), Color(45, 110, 55), 0, "RETRY", Color::White);

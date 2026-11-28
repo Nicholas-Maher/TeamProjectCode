@@ -100,11 +100,13 @@ bool Engine::detectCollisions(Player& character)
 					// player has no health
 					if (character.getHealth() <= 0)
 					{
+						// display time
+						string finalTime = convertTimeToString(m_LevelTimeElapsed);
 						// Player dies
-						m_GameOverScreen.setMainText(" You died! ");
-						// reset clock
+						m_GameOverScreen.setMainText(" You died!\nJourney last: " + finalTime + "\n");
+						// reset clock after death
 						m_LevelTimeElapsed = 0;
-						// game over
+						// game over screen
 						state = State::GAME_OVER;
 					}
 
