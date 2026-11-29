@@ -34,6 +34,9 @@ private:
 	// enemy health
 	int m_Health = 1;
 
+	// prevents multiple damage for the enemy
+	bool m_StompRegistered = false;
+
 	// Vector holds position of enemy	
 	Vector2f m_Position;
 
@@ -67,6 +70,12 @@ public:
 
 	// damage enemy
 	void takeStompDamage();
+
+	// ckeck if stomp already happend
+	bool getStompRegistered() const;
+
+	// set stomp status
+	void setStompRegistered(bool status);
 
 	// check enemy health
 	int getHealth() const;

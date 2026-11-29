@@ -24,6 +24,12 @@ void Player::spawn(Vector2f startPosition, float gravity)
 	// Initialize the gravity
 	m_Gravity = gravity;
 
+
+	// reset jumping and falling states
+	m_IsJumping = false;
+	m_IsFalling = true;
+	m_TimeThisJump = 0;
+
 	// Move the sprite in to position
 	m_Sprite.setPosition(m_Position);
 
@@ -135,6 +141,20 @@ void Player::update(float elapsedTime)
 	// Move the sprite into position
 	m_Sprite.setPosition(m_Position);
 
+}
+// player gravity when not jumping
+void Player::startFalling()
+{
+	if (!m_IsJumping)
+	{
+		m_IsFalling = true;
+	}
+}
+
+// player falling inside enemy
+bool Player::isFalling() const
+{
+	return m_IsFalling;
 }
 
 int Player::getHealth() const
@@ -331,6 +351,8 @@ void Player::stopFalling(float position)
 {
 	m_Position.y = position - getPosition().height;
 	m_Sprite.setPosition(m_Position);
+
+	m_IsJumping = false;
 	m_IsFalling = false;
 }
 
@@ -478,8 +500,12 @@ bool Player::handleInput()
 	}
 	else
 	{
-		m_IsJumping = false;
-		m_IsFalling = true;
+		if (m_IsJumping)
+		{
+			m_IsJumping = false;
+			m_IsFalling = true;
+		}
+
 
 	}
 

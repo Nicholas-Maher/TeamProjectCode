@@ -269,3 +269,15 @@ FloatRect Enemy::getBounds() const
 {
 	return m_Sprite.getGlobalBounds();
 }
+
+// returnsinformation about stomp (already happend)
+bool Enemy::getStompRegistered() const
+{
+	return m_StompRegistered;
+}
+
+//  status of stomps
+void Enemy::setStompRegistered(bool satus)
+{
+	m_StompRegistered = satus;
+}
