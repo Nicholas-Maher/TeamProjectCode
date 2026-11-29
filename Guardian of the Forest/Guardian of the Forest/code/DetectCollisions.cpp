@@ -75,25 +75,35 @@ bool Engine::detectCollisions(Player& character)
 		// Only alive enemies
 		if (enemy->getIsAlive())
 		{
-			// Locating enemy
-			Vector2f enemyPosition = enemy->getPosition();
+			// get enemies actual sprite bounds
+			FloatRect enemyBounds = enemy->getBounds();
 
-			// Enemy head collision
-			FloatRect enemyHead(enemyPosition.x, enemyPosition.y, 50.f, 10.f);
-
-			// Enemy side collision
-			FloatRect enemyBody(enemyPosition.x, enemyPosition.y, 50.f, 100.f);
+			// create small collision are at the top of the enemy
+			FloatRect enemyHead(enemyBounds.left, enemyBounds.top, enemyBounds.width, 10.f);
 
 			// Player jumps on enemy head
 			if (character.getFeet().intersects(enemyHead))
 			{
-				// Destroys enemy
-				enemy->setIsAlive(false);
+				// reduce enemy health
+				enemy->takeStompDamage();
+
+				// stop player geting inside enemy
+				character.stopFalling(enemyBounds.top);
 			}
 
 			// Player touch side of the enemy
-			else if (character.getPosition().intersects(enemyBody))
+			else if (character.getPosition().intersects(enemyBounds))
 			{
+				// stop player walk trough enemy
+				if (character.getRight().intersects(enemyBounds))
+				{
+					character.stopRight(enemyBounds.left);
+				}
+				else if (character.getLeft().intersects(enemyBounds))
+				{
+					character.stopLeft(enemyBounds.left + enemyBounds.width);
+				}
+
 				// player reduced 10 damage after cool down
 				if (character.hit(m_GameTimeTotal, 10))
 				{

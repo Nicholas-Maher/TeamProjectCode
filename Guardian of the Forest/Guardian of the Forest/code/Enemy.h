@@ -31,6 +31,9 @@ private:
 	int m_FrameWidth = 50;
 	int m_FrameHeight = 100;
 
+	// enemy health
+	int m_Health = 1;
+
 	// Vector holds position of enemy	
 	Vector2f m_Position;
 
@@ -62,8 +65,17 @@ public:
 	// Draws the enemy on the window
 	void draw(RenderWindow& window);
 
+	// damage enemy
+	void takeStompDamage();
+
+	// check enemy health
+	int getHealth() const;
+
 	// Returns position of enemy
 	Vector2f getPosition() const;
+
+	//get enemy bounds
+	FloatRect getBounds() const;
 
 	void update(float dt, bool groundAhead, FloatRect playerBounds); // Update the enemy position by elapsed time and check for ground ahead
 

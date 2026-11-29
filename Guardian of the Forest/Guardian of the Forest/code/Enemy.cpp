@@ -30,7 +30,21 @@ Enemy::Enemy(Vector2f startPosition, MonsterType type)
 		// Boss animation frame dimenstions
 		m_FrameWidth = 100;
 		m_FrameHeight = 100;
+
 	}
+
+	// set enemy health
+	if (type == MonsterType::BOSS)
+	{
+		//boss health
+		m_Health = 5;
+	}
+	else
+	{
+		//other enemies
+		m_Health = 1;
+	}
+	
 
 
 	// load selected enemy
@@ -228,4 +242,30 @@ void Enemy::updateChaseDirection(FloatRect playerBounds)
 		// Return to normal patrol speed
 		m_Speed = (m_Speed >= 0) ? 100.f : -100.f;
 	}
+}
+
+
+// damage enemy
+void Enemy::takeStompDamage()
+{
+	m_Health--;
+
+	// destroy enemy when no health left
+	if (m_Health <= 0)
+	{
+		m_IsAlive = false;
+	}
+}
+
+// return enemy health
+int Enemy::getHealth() const
+{
+	return m_Health;
+}
+
+
+// return enemy actual size of sprite
+FloatRect Enemy::getBounds() const
+{
+	return m_Sprite.getGlobalBounds();
 }
