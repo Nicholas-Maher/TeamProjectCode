@@ -6,8 +6,8 @@
 Player::Player()
 {
 	// Associate a texture with the sprite
-	m_Sprite = Sprite(TextureHolder::GetTexture("graphics/pacman-spritesheet-resized-810-730.png"));
-	m_Sprite.setTextureRect(sf::IntRect{ 12,62,50,50 });
+	m_Sprite = Sprite(TextureHolder::GetTexture("graphics/spritesheetnobored-810-730.png"));
+	m_Sprite.setTextureRect(sf::IntRect{261, 0, 65, 100 });
 	ani_counter = 1;
 
 	m_JumpDuration = .45;
@@ -80,8 +80,8 @@ void Player::update(float elapsedTime)
 		// Update how long the jump has been going
 		m_TimeThisJump += elapsedTime;
 
-		//3rd row of sprite sheet 3 characters
-		setSpriteFromSheet(sf::IntRect(12, 112, 150, 50));
+		//3rd row of sprite sheet 4 characters
+		setSpriteFromSheet(sf::IntRect(261, 100, 261, 100));
 		//move the rectangle to the appropriate cell
 		moveTextureRect();
 
@@ -248,8 +248,8 @@ void Player::walkRight(float elapsedTime)
 	// Multiplying by delta t is needed here to prevent the character hitting max speed immediately
 	m_Position.x += m_VelocityX * elapsedTime;
 
-	//2nd row of sprite sheet 3 characters 150 pixels by 50 pixels
-	setSpriteFromSheet(sf::IntRect(12, 62, 150, 50));
+	//2nd row of sprite sheet 4 characters
+	setSpriteFromSheet(sf::IntRect(0, 0, 261, 100));
 	//move the rectangle to the appropriate cell
 	moveTextureRect();
 }
@@ -264,8 +264,8 @@ void Player::walkLeft(float elapsedTime)
 	}
 	m_Position.x += m_VelocityX * elapsedTime;
 
-	//1st row of sprite sheet 3 characters
-	setSpriteFromSheet(sf::IntRect(12, 12, 150, 50));
+	//1st row of sprite sheet 4 characters
+	setSpriteFromSheet(sf::IntRect(0, 100, 261, 100));
 	//move the rectangle to the appropriate cell
 	moveTextureRect();
 }
@@ -282,8 +282,8 @@ void Player::runRight(float elapsedTime)
 	// Multiplying by delta t is needed here to prevent the character hitting max speed immediately
 	m_Position.x += m_VelocityX * elapsedTime;
 
-	//2nd row of sprite sheet 3 chara2ters 150 pixels by 50 pixels
-	setSpriteFromSheet(sf::IntRect(212, 62, 150, 50));
+	//2nd row of sprite sheet 4 chara2ters
+	setSpriteFromSheet(sf::IntRect(0, 226, 261, 100));
 	//move the rectangle to the appropriate cell
 	moveTextureRect();
 }
@@ -298,8 +298,8 @@ void Player::runLeft(float elapsedTime)
 	}
 	m_Position.x += m_VelocityX * elapsedTime;
 
-	//1st row of sprite sheet 3 characters
-	setSpriteFromSheet(sf::IntRect(212, 12, 150, 50));
+	//1st row of sprite sheet 4 characters
+	setSpriteFromSheet(sf::IntRect(0, 326, 261, 100));
 	//move the rectangle to the appropriate cell
 	moveTextureRect();
 }
@@ -356,19 +356,19 @@ void Player::stopJump()
 
 void Player::setSpriteFromSheet(sf::IntRect textureBox)
 {
-	LevelManager l;
-	int tile_size = l.TILE_SIZE;
+	int sptieWidth = 65; // the Width of all the player sptites
+	int sptieHeight = 100; // the Height of all the player sptites
 	sheetCoordinate = sf::Vector2i(textureBox.left, textureBox.top);
-	spriteSize = sf::Vector2i(tile_size, tile_size);
-	if (textureBox.width > tile_size)
+	spriteSize = sf::Vector2i(sptieWidth, sptieHeight);
+	if (textureBox.width > sptieWidth)
 	{
-		animation_it_limit = textureBox.width / tile_size;
+		animation_it_limit = textureBox.width / sptieWidth;
 
 		horizontal = true;
 	}
-	else if (textureBox.height > tile_size)
+	else if (textureBox.height > sptieHeight)
 	{
-		animation_it_limit = textureBox.height / tile_size;
+		animation_it_limit = textureBox.height / sptieHeight;
 		horizontal = false;
 	}
 	else
