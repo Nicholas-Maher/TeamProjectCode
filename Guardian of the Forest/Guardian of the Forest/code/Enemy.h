@@ -4,6 +4,14 @@
 
 using namespace sf;
 
+// regular monsters
+enum class MonsterType
+{
+	MONSTER_1,
+	MONSTER_2,
+	MONSTER_3
+};
+
 
 class Enemy : public GameObject
 {
@@ -48,7 +56,7 @@ private:
 public:
 
 	//Initializes the enemy with a position
-	Enemy(Vector2f startPosition);
+	Enemy(Vector2f startPosition, MonsterType type);
 
 	// Draws the enemy on the window
 	void draw(RenderWindow& window);

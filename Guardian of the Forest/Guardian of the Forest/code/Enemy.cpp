@@ -3,13 +3,31 @@
 #include <iostream>
 
 using namespace sf;
+using namespace std;
 
-Enemy::Enemy(Vector2f startPosition)
+Enemy::Enemy(Vector2f startPosition, MonsterType type)
 {
-	// loading texture
-	if (!m_Texture.loadFromFile("graphics/game_monster1.png"))
+	// loading enemy textures
+
+	string texturePath;
+
+	if (type == MonsterType::MONSTER_1)
 	{
-		std::cout << "Failed to load enemy texture!" << std::endl;
+		texturePath = "graphics/game_monster1.png";
+	}
+	else if (type == MonsterType::MONSTER_2)
+	{
+		texturePath = "graphics/game_monster2.png";
+	}
+	else if (type == MonsterType::MONSTER_3)
+	{
+		texturePath = "graphics/game_monster3.png";
+	}
+
+	// load selected enemy
+	if (!m_Texture.loadFromFile(texturePath))
+	{
+		cout << "Failed to load enemy texture: !" << texturePath << std::endl;
 	}
 
 	// texture to sprite

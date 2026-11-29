@@ -108,14 +108,26 @@ void Engine::loadEnemies()
 				case 5:
 					enemyX = x * TILE_SIZE;
 					enemyY = (y * TILE_SIZE);
-					enemy = new Enemy(Vector2f(enemyX, enemyY));
+					enemy = new Enemy(Vector2f(enemyX, enemyY), MonsterType::MONSTER_1);
+					break;
+				case 6:
+					enemyX = x * TILE_SIZE;
+					enemyY = (y * TILE_SIZE);
+					enemy = new Enemy(Vector2f(enemyX, enemyY), MonsterType::MONSTER_2);
+					break;
+				case 7:
+					enemyX = x * TILE_SIZE;
+					enemyY = (y * TILE_SIZE);
+					enemy = new Enemy(Vector2f(enemyX, enemyY), MonsterType::MONSTER_3);
 					break;
 
-				// add other enemy types here
-
 				}
-				m_vpEnemies.push_back(enemy);
+				if (enemy != nullptr)
+				{
+					m_vpEnemies.push_back(enemy);
+				}
 			}
+
 		}
 	}
 }
