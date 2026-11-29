@@ -120,6 +120,11 @@ void Engine::loadEnemies()
 					enemyY = (y * TILE_SIZE);
 					enemy = new Enemy(Vector2f(enemyX, enemyY), MonsterType::MONSTER_3);
 					break;
+				case 8:
+					enemyX = x * TILE_SIZE;
+					enemyY = (y * TILE_SIZE);
+					enemy = new Enemy(Vector2f(enemyX, enemyY), MonsterType::BOSS);
+					break;
 
 				}
 				if (enemy != nullptr)

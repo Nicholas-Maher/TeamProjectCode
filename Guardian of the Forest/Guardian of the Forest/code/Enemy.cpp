@@ -23,6 +23,15 @@ Enemy::Enemy(Vector2f startPosition, MonsterType type)
 	{
 		texturePath = "graphics/game_monster3.png";
 	}
+	else if (type == MonsterType::BOSS)
+	{
+		texturePath = "graphics/game_boss1.png";
+
+		// Boss animation frame dimenstions
+		m_FrameWidth = 100;
+		m_FrameHeight = 100;
+	}
+
 
 	// load selected enemy
 	if (!m_Texture.loadFromFile(texturePath))

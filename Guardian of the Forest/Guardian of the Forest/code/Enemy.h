@@ -9,7 +9,8 @@ enum class MonsterType
 {
 	MONSTER_1,
 	MONSTER_2,
-	MONSTER_3
+	MONSTER_3,
+	BOSS
 };
 
 
