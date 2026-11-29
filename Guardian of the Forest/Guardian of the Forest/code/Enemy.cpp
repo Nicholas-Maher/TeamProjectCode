@@ -6,17 +6,26 @@ using namespace sf;
 
 Enemy::Enemy(Vector2f startPosition)
 {
-	// Set the position of the enemy
-	m_Position = startPosition;
-	// Set the starting position of the enemy
-	m_StartPosition = startPosition;
-	// Set the size of the enemy
-	m_Body.setSize(Vector2f(50.f,100.f));
-	// Set the color of the enemy
-	m_Body.setFillColor(Color::Red);
-	// Set the position of the enemy body
-	m_Body.setPosition(m_Position);
+	// loading texture
+	if (!m_Texture.loadFromFile("graphics/game_monster1.png"))
+	{
+		std::cout << "Failed to load enemy texture!" << std::endl;
+	}
 
+	// texture to sprite
+	m_Sprite.setTexture(m_Texture);
+
+	// size
+	m_Sprite.setTextureRect(IntRect(0, 0, m_FrameWidth, m_FrameHeight));
+
+	// Position
+	m_Position = startPosition;
+	m_StartPosition = startPosition;
+
+	// sprite position
+	m_Sprite.setPosition(m_Position);
+
+	// enemy alive
 	m_IsAlive = true;
 }
 
@@ -24,7 +33,7 @@ Enemy::Enemy(Vector2f startPosition)
 // Draws the enemy on the window
 void Enemy::draw(RenderWindow& window)
 {
-	window.draw(m_Body);
+	window.draw(m_Sprite);
 }
 
 // Returns position of enemy
@@ -70,7 +79,28 @@ void Enemy::update(float dt, bool groundAhead, FloatRect playerBounds)
 	m_Position.x += m_Speed * dt;
 
 	// Update the position of enemy body
-	m_Body.setPosition(m_Position);
+	m_Sprite.setPosition(m_Position);
+
+	// update enemy animation
+	m_AnimationTimer += dt;
+
+	if (m_AnimationTimer >= m_AnimationSpeed)
+	{
+		// next frame
+		m_CurrentFrame++;
+
+		// Return to the first frame after 7 (total animation 8 frames)
+		if (m_CurrentFrame >= 8)
+		{
+			m_CurrentFrame = 0;
+		}
+
+		// Update sprite sheet
+		m_Sprite.setTextureRect(IntRect(m_CurrentFrame * m_FrameWidth, 0, m_FrameWidth, m_FrameHeight));
+
+		// reset animation timer
+		m_AnimationTimer = 0.f;
+	}
 }
 
 // Sets the position of the enemy
@@ -79,7 +109,7 @@ void Enemy::setPosition(Vector2f position)
 	m_Position = position;
 
 	m_StartPosition = position; // Update the starting position as well
-	m_Body.setPosition(m_Position);
+	m_Sprite.setPosition(m_Position);
 }
 
 // enemies speed andd direction

@@ -9,8 +9,19 @@ class Enemy : public GameObject
 {
 private:
 
-	// Rectangle shape to represent enemy
-	RectangleShape m_Body;
+	// Enemy sprite and texture
+	Texture m_Texture;
+	Sprite m_Sprite;
+	
+	// Animation settings
+	int m_CurrentFrame = 0;
+	float m_AnimationTimer = 0.f;
+	float m_AnimationSpeed = 0.1f;
+
+	// sprite frame dimensions
+	int m_FrameWidth = 50;
+	int m_FrameHeight = 100;
+
 	// Vector holds position of enemy	
 	Vector2f m_Position;
 
