@@ -55,7 +55,7 @@ private:
 	float m_MaxRunSpeed = 700;
 	float m_VelocityX = 0;
 	float m_Acceleration = 0.9;
-	float m_Deceleration = 2;
+	float m_Deceleration = 4;
 
 	const int START_POWER = 0;
 	const int START_FULL_POWER = 100;

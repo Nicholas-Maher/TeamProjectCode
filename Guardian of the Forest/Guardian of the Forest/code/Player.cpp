@@ -258,7 +258,15 @@ bool Player::hit(Time hitTime, int damage)
 /****** Player movement methods - Patrick *****/
 void Player::walkRight(float elapsedTime)
 {
-	m_VelocityX += m_MaxWalkSpeed * m_Acceleration * elapsedTime;
+	// prevents the long slide issue while when changing direction while moving
+	if (m_VelocityX < 0)
+	{
+		m_VelocityX += m_MaxWalkSpeed * m_Deceleration * elapsedTime;
+	}
+	else
+	{
+		m_VelocityX += m_MaxWalkSpeed * m_Acceleration * elapsedTime;
+	}
 
 	// Stop accelerating once top speed is reached
 	if (m_VelocityX > m_MaxWalkSpeed)
@@ -276,7 +284,14 @@ void Player::walkRight(float elapsedTime)
 
 void Player::walkLeft(float elapsedTime)
 {
-	m_VelocityX -= m_MaxWalkSpeed * m_Acceleration * elapsedTime;
+	if (m_VelocityX > 0)
+	{
+		m_VelocityX -= m_MaxWalkSpeed * m_Deceleration * elapsedTime;
+	}
+	else
+	{
+		m_VelocityX -= m_MaxWalkSpeed * m_Acceleration * elapsedTime;
+	}
 
 	if (m_VelocityX < -m_MaxWalkSpeed)
 	{
@@ -292,7 +307,14 @@ void Player::walkLeft(float elapsedTime)
 
 void Player::runRight(float elapsedTime)
 {
-	m_VelocityX += m_MaxRunSpeed * m_Acceleration * elapsedTime;
+	if (m_VelocityX < 0)
+	{
+		m_VelocityX += m_MaxRunSpeed * m_Deceleration * elapsedTime;
+	}
+	else
+	{
+		m_VelocityX += m_MaxRunSpeed * m_Acceleration * elapsedTime;
+	}
 
 	// Stop accelerating once top speed is reached
 	if (m_VelocityX > m_MaxRunSpeed)
@@ -310,7 +332,14 @@ void Player::runRight(float elapsedTime)
 
 void Player::runLeft(float elapsedTime)
 {
-	m_VelocityX -= m_MaxRunSpeed * m_Acceleration * elapsedTime;
+	if (m_VelocityX > 0)
+	{
+		m_VelocityX -= m_MaxRunSpeed * m_Deceleration * elapsedTime;
+	}
+	else
+	{
+		m_VelocityX -= m_MaxRunSpeed * m_Acceleration * elapsedTime;
+	}
 
 	if (m_VelocityX < -m_MaxRunSpeed)
 	{
