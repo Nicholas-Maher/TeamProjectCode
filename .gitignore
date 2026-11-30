@@ -8,26 +8,23 @@
 x64/Debug/
 x86/Debug/
 
-# Ignore everything in all debug folders apart from executable files
-x64/Release/*
-x86/Release/*
-!x64/Release/*.exe
-!x86/Release/*.exe
-
 ## Ignores Visual Studio's temporary build files
 obj/
 bin/
 
 # Ignore all compiled object files
 *.obj
+*.iobj
 
 # Ignore Visual Studio generated files
 *.exe.recipe
 *.ilk
 *.idb
 *.pdb
+*.ipdb
 *.tlog
 *.lastbuildstate
+*.FileListAbsolute.txt
 
 # Ignore all log files
 *.log
@@ -35,4 +32,6 @@ bin/
 
 # Ignore everything inside the release file except exe files
 x64/Release/*
+x86/Release/*
 !x64/Release/*.exe
+!x86/Release/*.exe
