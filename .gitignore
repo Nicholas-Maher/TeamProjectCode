@@ -4,13 +4,16 @@
 *.user
 *.suo
 
+# Ignore debug folders
+x64/Debug/
+x86/Debug/
+
 ## Ignores Visual Studio's temporary build files
 obj/
 bin/
 
 # Ignore all compiled object files
 *.obj
-*.exe
 
 # Ignore Visual Studio generated files
 *.exe.recipe
@@ -23,3 +26,7 @@ bin/
 # Ignore all log files
 *.log
 *.tlog
+
+# Ignore everything inside the release file except exe files
+x64/Release/*
+!x64/Release/*.exe
