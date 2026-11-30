@@ -55,28 +55,7 @@ void Engine::loadLevel()
 	/*End of Nicholas - code*/
 
 	// How long is this new time limit
-
-	//m_TimeRemaining = m_LM.getTimeLimit();
 	
-	/*
-	// Spawn the enemy at a specific tile position (for example, tile (10, y))	
-	int enemyTileX = 25;
-
-	std::cout << "Enemy spawn column: " << enemyTileX << std::endl;
-	for (int y = 0; y < m_LM.getLevelSize().y; y++)
-	{
-		if (m_ArrayLevel[y][enemyTileX] == 1)
-		{
-			float enemyX = enemyTileX * TILE_SIZE;
-			float enemyY = (y * TILE_SIZE) - 100.f;
-
-			m_Enemy.setPosition(Vector2f(enemyX, enemyY));
-
-			// Enemy spawned, exit the loop
-			break;
-		}
-	}
-	*/
 
 	// spawn the pickups and enemies
 	loadPickups();
@@ -132,7 +111,6 @@ void Engine::loadEnemies()
 					m_vpEnemies.push_back(enemy);
 				}
 			}
-
 		}
 	}
 }
