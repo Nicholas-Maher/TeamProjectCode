@@ -28,8 +28,8 @@ protected:
 	float m_JumpDuration;
 
 	// Is character currently jumping or falling
-	bool m_IsJumping;
-	bool m_IsFalling;
+	bool m_IsJumping = false;
+	bool m_IsFalling = true;
 
 	// Which directions is the character currently walking in
 	bool m_WalkLeftPressed = false;
@@ -123,6 +123,12 @@ public:
 
 	// Handle the player getting hit by an enemy
 	bool hit(Time hitTime, int damage);
+
+	// enable gravity when player not jumping
+	void startFalling();
+
+	// player falling inside enemy
+	bool isFalling() const;
 
 
 	// A rectangle representing the position of different parts of the sprite

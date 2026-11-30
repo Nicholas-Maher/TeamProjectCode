@@ -3,6 +3,10 @@
 bool Engine::detectCollisions(Player& character)
 {
 	bool reachedGoal = false;
+
+	// enebale gravity
+	character.startFalling();
+
 	// Make a rect for all his parts
 	FloatRect detectionZone = character.getPosition();
 
@@ -78,51 +82,78 @@ bool Engine::detectCollisions(Player& character)
 			// get enemies actual sprite bounds
 			FloatRect enemyBounds = enemy->getBounds();
 
-			// create small collision are at the top of the enemy
-			FloatRect enemyHead(enemyBounds.left, enemyBounds.top, enemyBounds.width, 10.f);
+			// player bounds
+			FloatRect playerBounds = character.getPosition();
 
-			// Player jumps on enemy head
-			if (character.getFeet().intersects(enemyHead))
+			//horizontal overlap
+			bool horizontalOverlap = playerBounds.left < enemyBounds.left + enemyBounds.width && playerBounds.left + playerBounds.width > enemyBounds.left;
+
+			// check player is on top of enemy
+			float playerBottom = playerBounds.top + playerBounds.height;
+
+			bool touchingEnemyHead = horizontalOverlap && playerBounds.top < enemyBounds.top && playerBottom >= enemyBounds.top && playerBottom <= enemyBounds.top + 12.f;
+
+			if (touchingEnemyHead)
 			{
-				// reduce enemy health
-				enemy->takeStompDamage();
-
-				// stop player geting inside enemy
-				character.stopFalling(enemyBounds.top);
-			}
-
-			// Player touch side of the enemy
-			else if (character.getPosition().intersects(enemyBounds))
-			{
-				// stop player walk trough enemy
-				if (character.getRight().intersects(enemyBounds))
+				// damage counts when player falling
+				if (character.isFalling())
 				{
-					character.stopRight(enemyBounds.left);
-				}
-				else if (character.getLeft().intersects(enemyBounds))
-				{
-					character.stopLeft(enemyBounds.left + enemyBounds.width);
-				}
-
-				// player reduced 10 damage after cool down
-				if (character.hit(m_GameTimeTotal, 10))
-				{
-					// player has no health
-					if (character.getHealth() <= 0)
+					// damage registered only once per jump
+					if (!enemy->getStompRegistered())
 					{
-						// display time
-						string finalTime = convertTimeToString(m_LevelTimeElapsed);
-						// Player dies
-						m_GameOverScreen.setMainText("\nJourney last: " + finalTime + "\n");
-						// reset clock after death
-						m_LevelTimeElapsed = 0;
-						// game over screen
-						state = State::GAME_OVER;
+						// reduce enemy health
+						enemy->takeStompDamage();
+						// registered stomp
+						enemy->setStompRegistered(true);
 					}
 
+					// stop player geting inside enemy
+					// only land if enemy alive
+					if (enemy->getIsAlive())
+					{
+						character.stopFalling(enemyBounds.top);
+					}
+					
+				}
+
+			}
+			else
+			{
+				//allow another jump when player leaves enemy only
+				enemy->setStompRegistered(false);
+
+				// Player touch side of the enemy
+				if (character.getPosition().intersects(enemyBounds))
+				{
+					// stop player walk trough enemy
+					if (character.getRight().intersects(enemyBounds))
+					{
+						character.stopRight(enemyBounds.left);
+					}
+					else if (character.getLeft().intersects(enemyBounds))
+					{
+						character.stopLeft(enemyBounds.left + enemyBounds.width);
+					}
+
+					// player reduced 10 damage after cool down
+					if (character.hit(m_GameTimeTotal, 10))
+					{
+						// player has no health
+						if (character.getHealth() <= 0)
+						{
+							// display time
+							string finalTime = convertTimeToString(m_LevelTimeElapsed);
+							// Player dies
+							m_GameOverScreen.setMainText("\nJourney last: " + finalTime + "\n");
+							// reset clock after death
+							m_LevelTimeElapsed = 0;
+							// game over screen
+							state = State::GAME_OVER;
+						}
+
+					}
 				}
 			}
-
 
 		}
 

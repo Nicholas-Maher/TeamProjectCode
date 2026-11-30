@@ -46,12 +46,11 @@ void TopTimesScreen::setTimesText()
         times[i] = convertTimeToString(m_TopTimes[i]);
     }
     std::stringstream timesStream;
-    timesStream <<
-        "\n1 - " << times[0] <<
-        "\n2 - " << times[1] <<
-        "\n3 - " << times[2] <<
-        "\n4 - " << times[3] <<
-        "\n5 - " << times[4];
+
+    for (int i = 0; i < m_TopTimes.size(); i++)
+    {
+        timesStream << "\n" << i + 1 <<" - " << times[i];
+    }
 
     m_TimesText.setString(timesStream.str());
 
@@ -126,12 +125,7 @@ void TopTimesScreen::resetTopTimesToDefaults()
 	// comparing vectors source - https://www.geeksforgeeks.org/cpp/quickly-check-two-stl-vectors-contain-elements-not/
     if (m_TopTimes != defaultTimes)
     {
-        m_TopTimes.clear();
-        // loops through the default times vector and pushes each value into the top times vector
-        for (int defaultTime : defaultTimes)
-        {
-            m_TopTimes.push_back(defaultTime);
-        }
+        m_TopTimes = defaultTimes;
         updateTopTimesFile();
         setTimesText();
     }
