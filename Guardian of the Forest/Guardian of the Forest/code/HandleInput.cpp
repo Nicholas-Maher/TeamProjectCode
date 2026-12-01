@@ -75,7 +75,7 @@ void Engine::handleInput()
                 m_Player.setFullPower(m_Player.getStartFullPower());
                 m_Player.setPower(m_Player.getStartPower());
 
-                m_LM.setCurrentLevel(0); // resets the level to 0 so when load level is called, it increments it to 1
+                m_LM.setCurrentLevel(2); // resets the level to 0 so when load level is called, it increments it to 1
                 //loadLevel();
                 m_NewLevelRequired = true;
 

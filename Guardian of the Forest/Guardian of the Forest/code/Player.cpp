@@ -41,6 +41,31 @@ void Player::spawn(Vector2f startPosition, float gravity)
 
 void Player::update(float elapsedTime)
 {
+	// if the player is idle, their sprite is set to be the idle sprite
+	if (!m_WalkLeftPressed && !m_WalkRightPressed && !m_RunLeftPressed && !m_RunRightPressed && !m_IsFalling)
+	{
+		m_Sprite.setTextureRect(sf::IntRect{ 261, 0, 65, 100 });
+		/*
+		if (facingDirection == Direction::RIGHT)
+		{
+			
+			// how to flip a sprite - https://gamedev.stackexchange.com/questions/169759/how-can-i-flip-a-sprite-in-sfml
+			m_Sprite.setScale(1.f, 1.f);
+			m_Sprite.setOrigin(0.f, 0.f);
+		}
+		else
+		{
+			m_Sprite.setScale(-1.f, 1.f);
+			m_Sprite.setOrigin(65.f, 0.f);
+		}
+		*/
+		
+	}
+	else
+	{
+		m_Sprite.setOrigin(0.f, 0.f);
+	}
+
 	timeElapsed = elapsedTime; // needed for cycling between animations
 
 	/********    walking        ********/
@@ -258,6 +283,7 @@ bool Player::hit(Time hitTime, int damage)
 /****** Player movement methods - Patrick *****/
 void Player::walkRight(float elapsedTime)
 {
+	facingDirection = Direction::RIGHT;
 	// prevents the long slide issue while when changing direction while moving
 	if (m_VelocityX < 0)
 	{
@@ -284,6 +310,8 @@ void Player::walkRight(float elapsedTime)
 
 void Player::walkLeft(float elapsedTime)
 {
+	facingDirection = Direction::LEFT;
+
 	if (m_VelocityX > 0)
 	{
 		m_VelocityX -= m_MaxWalkSpeed * m_Deceleration * elapsedTime;
@@ -307,6 +335,7 @@ void Player::walkLeft(float elapsedTime)
 
 void Player::runRight(float elapsedTime)
 {
+	facingDirection = Direction::RIGHT;
 	if (m_VelocityX < 0)
 	{
 		m_VelocityX += m_MaxRunSpeed * m_Deceleration * elapsedTime;
@@ -332,6 +361,7 @@ void Player::runRight(float elapsedTime)
 
 void Player::runLeft(float elapsedTime)
 {
+	facingDirection = Direction::LEFT;
 	if (m_VelocityX > 0)
 	{
 		m_VelocityX -= m_MaxRunSpeed * m_Deceleration * elapsedTime;

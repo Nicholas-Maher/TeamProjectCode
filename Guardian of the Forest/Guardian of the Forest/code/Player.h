@@ -24,6 +24,7 @@ protected:
 	float animationTimer = 0;
 	/*************** Clo animation variables end ***************/
 
+
 	// How long does a jump last
 	float m_JumpDuration;
 
@@ -104,6 +105,9 @@ public:
 
 	//setSprite to use correct animation cell
 	void setSpriteFromSheet(sf::IntRect textureBox); // clo
+
+	enum class Direction { LEFT, RIGHT };
+	Direction facingDirection = Direction::RIGHT;
 
 	//move the rectangle to the next cell in the animation
 	void moveTextureRect(); // clo
